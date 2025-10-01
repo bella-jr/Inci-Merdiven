@@ -1,0 +1,382 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Main.master.cs" Inherits="KZ.WebUI.Main" EnableViewState="false" %>
+
+<%@ Import Namespace="KZ.Core" %>
+<%@ Import Namespace="KZ.WebUI.Tool.Concrete" %>
+<%@ Import Namespace="KZ.Entity.Enums" %>
+<%@ Import Namespace="KZ.Business.Concrete" %>
+
+<!DOCTYPE html>
+
+<html lang="<%= Resources.value.url_Folder %>">
+<head runat="server">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/site_files/images/favicons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/site_files/images/favicons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/site_files/images/favicons/favicon-16x16.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+    </style>
+    <!-- Google Tag Manager -->
+    <script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-NNB2VL43');
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+
+    <link rel="stylesheet" href="/site_files/vendors/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/site_files/vendors/animate/animate.min.css" />
+    <link rel="stylesheet" href="/site_files/vendors/animate/custom-animate.css" />
+    <link rel="stylesheet" href="/site_files/vendors/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="/site_files/vendors/jarallax/jarallax.css" />
+    <link rel="stylesheet" href="/site_files/vendors/jquery-magnific-popup/jquery.magnific-popup.css" />
+    <link rel="stylesheet" href="/site_files/vendors/nouislider/nouislider.min.css" />
+    <link rel="stylesheet" href="/site_files/vendors/nouislider/nouislider.pips.css" />
+    <link rel="stylesheet" href="/site_files/vendors/odometer/odometer.min.css" />
+    <link rel="stylesheet" href="/site_files/vendors/swiper/swiper.min.css" />
+    <link rel="stylesheet" href="/site_files/vendors/insur-icons/style.css" />
+    <link rel="stylesheet" href="/site_files/vendors/insur-two-icon/style.css" />
+    <link rel="stylesheet" href="/site_files/vendors/tiny-slider/tiny-slider.min.css" />
+    <link rel="stylesheet" href="/site_files/vendors/reey-font/stylesheet.css" />
+    <link rel="stylesheet" href="/site_files/vendors/owl-carousel/owl.carousel.min.css" />
+    <link rel="stylesheet" href="/site_files/vendors/owl-carousel/owl.theme.default.min.css" />
+    <link rel="stylesheet" href="/site_files/vendors/bxslider/jquery.bxslider.css" />
+    <link rel="stylesheet" href="/site_files/vendors/bootstrap-select/css/bootstrap-select.min.css" />
+    <link rel="stylesheet" href="/site_files/vendors/vegas/vegas.min.css" />
+    <link rel="stylesheet" href="/site_files/vendors/jquery-ui/jquery-ui.css" />
+    <link rel="stylesheet" href="/site_files/vendors/timepicker/timePicker.css" />
+    <link rel="stylesheet" href="/site_files/vendors/ion.rangeSlider/css/ion.rangeSlider.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" id="langLtr" href="/site_files/css/insur.css" />
+    <link rel="stylesheet" href="/site_files/css/color-4.css" />
+
+    <%= StaticGeneralSettingManager.GeneralSettingData().HeaderCode %>
+
+    <asp:Literal ID="ltlCononical" runat="server"></asp:Literal>
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+
+</head>
+<body class="custom-cursor">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NNB2VL43"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <form id="form1" runat="server">
+
+        <%= StaticGeneralSettingManager.GeneralSettingData().BodyCode %>
+
+        <div class="page-wrapper">
+            <!--Header Başlangıç-->
+            <header class="main-header-six">
+                <div class="main-header-six__top">
+                    <div class="main-header-six__top-inner">
+
+                        <div class="main-header-six__top-shape-1" style="background-image: url(/site_files/images/shapes/main-header-six-top-shape-1.png);">
+                        </div>
+
+                        <div class="main-header-six__top-address">
+                            <ul class="list-unstyled main-header-six__top-address-list">
+                                <li>
+                                    <i class="icon">
+                                        <span class="icon-telephone-call"></span>
+                                    </i>
+                                    <div class="text">
+                                        <p>
+                                            <a href="tel:+<%=StaticGeneralSettingManager.GeneralSettingData().Phone.Replace("+","").Replace(" ","").Replace("(","").Replace(")","") %>">
+
+                                                <%= StaticGeneralSettingManager.GeneralSettingData().Address_Title %>: 
+                                       
+                                                <%= StaticGeneralSettingManager.GeneralSettingData().Phone %>
+
+                                            </a>
+
+                                        </p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="icon">
+                                        <span class="icon-telephone-call"></span>
+                                    </i>
+                                    <div class="text">
+                                        <p>
+                                            <a href="tel:+<%=StaticGeneralSettingManager.GeneralSettingData().Phone2.Replace("+","").Replace(" ","").Replace("(","").Replace(")","") %>">
+
+                                                <%= StaticGeneralSettingManager.GeneralSettingData().Address_Title2 %>: 
+
+                                                <%= StaticGeneralSettingManager.GeneralSettingData().Phone2 %>
+
+                                            </a>
+                                        </p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="main-header-six__top-right">
+
+                            <div class="main-header-six__top-social">
+                                <a class="header-facebook" href="<%= StaticGeneralSettingManager.GeneralSettingData().Facebook %>" rel="nofollow" title="facebook" target="_blank"><i class="fab fa-facebook"></i></a>
+
+                                <a class="header-instagram" href="<%= StaticGeneralSettingManager.GeneralSettingData().Instagram %>" rel="nofollow" title="instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="main-menu main-menu-six">
+                    <div class="main-menu-six__wrapper">
+                        <div class="main-menu-six__wrapper-inner">
+
+                            <div class="main-menu-six__logo-box">
+                                <div class="main-menu-six__logo">
+                                    <a title="<%= StaticGeneralSettingManager.GeneralSettingData().SeoTitle %>" href="/<%= Resources.value.url_Folder %>">
+
+                                        <img src="/site_files/images/logo.png" alt="<%= StaticGeneralSettingManager.GeneralSettingData().SeoTitle %>" />
+
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="main-menu-six__left">
+                                <div class="main-menu-six__main-menu-box">
+                                    <a title="Sidebar Menu" href="#" class="mobile-nav__toggler">
+                                        <i class="fa fa-bars"></i>
+                                    </a>
+                                    <ul class="main-menu__list one-page-scroll-menu">
+
+                                        <asp:Literal ID="ltlHeaderMenuList" runat="server"></asp:Literal>
+
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </nav>
+            </header>
+
+            <div class="stricky-header stricked-menu main-menu main-menu-six">
+                <div class="sticky-header__content"></div>
+            </div>
+            <!--Hesader Sonu-->
+
+            <asp:ContentPlaceHolder ID="content" runat="server"></asp:ContentPlaceHolder>
+
+            <!--Footer Başlangıç-->
+            <footer class="site-footer-four">
+                <div class="site-footer-four__bg" style="background-image: url(/site_files/images/backgrounds/site-footer-four-bg.png);">
+                </div>
+                <div class="container">
+                    <div class="site-footer-four__top">
+                        <div class="row">
+
+                            <div class="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="100ms">
+                                <div class="footer-widget-four__column footer-widget-four__about">
+                                    <div class="footer-widget-four__logo">
+                                        <a href="#">
+                                            <img src="/site_files/images/logo.png" /></a>
+                                    </div>
+                                    <div class="footer-widget-four__about-text-box">
+                                        <p class="footer-widget__about-text">
+                                            <%= Resources.value.footerAciklama %>
+                                        </p>
+                                    </div>
+                                    <div class="site-footer-four__social">
+
+                                        <a href="<%= StaticGeneralSettingManager.GeneralSettingData().Facebook %>" rel="nofollow" title="facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+
+                                        <a href="<%= StaticGeneralSettingManager.GeneralSettingData().Instagram %>" rel="nofollow" title="instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="200ms">
+                                <div class="footer-widget-four__column footer-widget-four__services clearfix">
+                                    <h3 class="footer-widget-four__title">
+                                        <%= Resources.value.Menuler %>
+                                    </h3>
+                                    <ul class="footer-widget-four__services-list list-unstyled clearfix">
+                                        <asp:Literal ID="ltlFooterMenuList" runat="server"></asp:Literal>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-5 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="300ms">
+                                <div class="footer-widget-four__column footer-widget-four__contact">
+                                    <h3 class="footer-widget-four__title">
+                                        <%= Resources.value.iletisim %>
+                                    </h3>
+                                    <ul class="footer-widget-four__contact-list list-unstyled">
+                                        <li>
+                                            <div class="icon">
+                                                <span class="icon-telephone-call"></span>
+                                            </div>
+                                            <div class="content">
+                                                <p><%= Resources.value.Telefon %>:</p>
+                                                <h3>
+                                                    <a href="tel:+<%=StaticGeneralSettingManager.GeneralSettingData().Phone.Replace("+","").Replace(" ","").Replace("(","").Replace(")","") %>">
+                                                        <%= StaticGeneralSettingManager.GeneralSettingData().Phone %>
+                                                    </a>
+
+                                                </h3>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="icon">
+                                                <span class="icon-email"></span>
+                                            </div>
+                                            <div class="content">
+                                                <p><%=Resources.value.E_Posta %>:</p>
+                                                <h3>
+                                                    <a href="mailto:<%= StaticGeneralSettingManager.GeneralSettingData().Mail %>">
+                                                        <%= StaticGeneralSettingManager.GeneralSettingData().Mail %>
+                                                    </a>
+                                                </h3>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="site-footer-four__bottom">
+                        <div class="row">
+                            <div class="col-xl-12">
+                                <div class="site-footer-four__bottom-inner">
+                                    <p class="site-footer-four__bottom-text">
+                                        © <%= DateTime.Now.Year %> <%= Resources.value.TumHaklariSaklidir %>
+
+                                        <a rel="nofollow" title="BellaYazilim" target="_blank" href="https://www.bellayazilim.com/">Bella Yazılım</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+            <!--Footer Sonu-->
+        </div>
+
+        <!--Mobil Sidebar Başlangıç-->
+        <div class="mobile-nav__wrapper">
+
+            <div class="mobile-nav__overlay mobile-nav__toggler"></div>
+
+            <div class="mobile-nav__content">
+                <span class="mobile-nav__close mobile-nav__toggler"><i class="fa fa-times"></i></span>
+
+                <div class="logo-box">
+                    <a href="/<%=Resources.value.url_Folder %>" aria-label="logo image">
+                        <img src="/site_files/images/logo.png" width="143" alt="<%= StaticGeneralSettingManager.GeneralSettingData().SeoTitle %>" />
+
+                    </a>
+                </div>
+
+                <div class="mobile-nav__container"></div>
+
+                <ul class="mobile-nav__contact list-unstyled">
+
+                    <li>
+                        <i class="fa fa-envelope"></i>
+                        <a href="mailto:<%= StaticGeneralSettingManager.GeneralSettingData().Mail %>">
+                            <%= StaticGeneralSettingManager.GeneralSettingData().Mail %>
+                        </a>
+                    </li>
+
+                    <li>
+                        <i class="fa fa-phone-alt"></i>
+                        <a href="tel:+<%=StaticGeneralSettingManager.GeneralSettingData().Phone.Replace("+","").Replace(" ","").Replace("(","").Replace(")","") %>">
+                            <%= StaticGeneralSettingManager.GeneralSettingData().Phone %>
+                        </a>
+                    </li>
+
+                </ul>
+
+                <div class="mobile-nav__top">
+                    <div class="mobile-nav__social">
+
+                        <a href="<%= StaticGeneralSettingManager.GeneralSettingData().Facebook %>" rel="nofollow" title="facebook" target="_blank" class="fab fa-facebook-square"></a>
+
+                        <a href="<%= StaticGeneralSettingManager.GeneralSettingData().Instagram %>" rel="nofollow" title="instagram" target="_blank" class="fab fa-instagram"></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!--Mobil Sidebar Sonu-->
+
+        <!--Mobil Bottombar Başlangıç-->
+        <div class="mobile-bottombar">
+            <div class="row">
+
+                <div class="mobile-bottombar-left">
+                    <a rel="nofollow" href="tel:+<%=StaticGeneralSettingManager.GeneralSettingData().Whatsapp.Replace("+","").Replace(" ","").Replace("(","").Replace(")","")%>">
+
+                        <i class="fa-solid fa-phone"></i>
+                        <p class="ms-2">Anadolu Yakası</p>
+
+                    </a>
+                </div>
+
+                <div class="mobile-bottombar-right">
+                    <a href="tel:+<%=StaticGeneralSettingManager.GeneralSettingData().Phone.Replace("+","").Replace(" ","").Replace("(","").Replace(")","") %>">
+                        <i class="fa-solid fa-phone"></i>
+
+                        <p class="ms-2">Avrupa Yakası</p>
+
+                    </a>
+                </div>
+
+            </div>
+        </div>
+        <!--Mobil Bottombar Sonu-->
+
+        <a href="#" data-target="html" class="scroll-to-target scroll-to-top"><i class="fa fa-angle-up"></i></a>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/js/all.min.js" integrity="sha512-gBYquPLlR76UWqCwD06/xwal4so02RjIR0oyG1TIhSGwmBTRrIkQbaPehPF8iwuY9jFikDHMGEelt0DtY7jtvQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <script src="/site_files/vendors/jquery/jquery-3.6.0.min.js"></script>
+        <script src="/site_files/vendors/bootstrap/js/bootstrap.bundle.min.js"></script>
+        <script src="/site_files/vendors/jarallax/jarallax.min.js"></script>
+        <script src="/site_files/vendors/jquery-ajaxchimp/jquery.ajaxchimp.min.js"></script>
+        <script src="/site_files/vendors/jquery-appear/jquery.appear.min.js"></script>
+        <script src="/site_files/vendors/jquery-circle-progress/jquery.circle-progress.min.js"></script>
+        <script src="/site_files/vendors/jquery-magnific-popup/jquery.magnific-popup.min.js"></script>
+        <script src="/site_files/vendors/jquery-validate/jquery.validate.min.js"></script>
+        <script src="/site_files/vendors/nouislider/nouislider.min.js"></script>
+        <script src="/site_files/vendors/odometer/odometer.min.js"></script>
+        <script src="/site_files/vendors/swiper/swiper.min.js"></script>
+        <script src="/site_files/vendors/tiny-slider/tiny-slider.min.js"></script>
+        <script src="/site_files/vendors/wnumb/wNumb.min.js"></script>
+        <script src="/site_files/vendors/wow/wow.js"></script>
+        <script src="/site_files/vendors/isotope/isotope.js"></script>
+        <script src="/site_files/vendors/countdown/countdown.min.js"></script>
+        <script src="/site_files/vendors/owl-carousel/owl.carousel.min.js"></script>
+        <script src="/site_files/vendors/bxslider/jquery.bxslider.min.js"></script>
+        <script src="/site_files/vendors/bootstrap-select/js/bootstrap-select.min.js"></script>
+        <script src="/site_files/vendors/vegas/vegas.min.js"></script>
+        <script src="/site_files/vendors/jquery-ui/jquery-ui.js"></script>
+        <script src="/site_files/vendors/timepicker/timePicker.js"></script>
+        <script src="/site_files/vendors/circleType/jquery.circleType.js"></script>
+        <script src="/site_files/vendors/circleType/jquery.lettering.min.js"></script>
+        <script src="/site_files/vendors/ion.rangeSlider/js/ion.rangeSlider.min.js"></script>
+
+
+
+        <script src="/site_files/js/insur.js"></script>
+
+        <asp:ContentPlaceHolder ID="custom" runat="server"></asp:ContentPlaceHolder>
+
+    </form>
+</body>
+</html>
